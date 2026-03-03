@@ -1,0 +1,39 @@
+---
+description: "Task Detail pane layout and behaviour"
+globs:
+  - "frontend/src/pages/TaskDetail.tsx"
+  - "frontend/src/pages/TaskList.tsx"
+---
+
+# Task Detail Layout
+
+## Layout (single pane, full width)
+
+### Row 1
+- **Task title**: flex-1 (takes remaining width)
+- **Due Date**: w-[11ch], format dd/mm/yyyy, single line
+- **Priority**: w-[7ch] (Low, Medium, High)
+- **Status**: w-[13ch] (Not Started, In Progress, On hold, Completed)
+- **Category**: w-[15ch]
+
+### Rows 2-5
+- **Details box**: Full-width textarea, no label. Rows spanning ~4 lines.
+
+### Row 6
+- **Comments**: Comment log (timestamped entries) + input + Add button at end
+- Add button appears at the end of the row (right-aligned)
+
+## UI Elements
+- **No Save button**: Auto-save on field change (debounced). Ctrl+S still saves and returns focus to list.
+- **No Delete button**: Delete via other means (e.g. task list actions) if needed.
+
+## Behaviour
+- Focus defaults to title field when pane loads (new or existing task).
+- Enter in title moves focus to Details.
+- Ctrl+N creates new task (navigates to /tasks/new); form resets each time.
+- Ctrl+S saves and returns focus to task list.
+- **Ctrl+Shift+L** or **Enter** (from list) switches focus to task detail. Enter places cursor in Comment box; Ctrl+Shift+L toggles between list and detail.
+- **d** (from list) deletes the selected task after confirmation.
+- **Auto-save**: Dropdowns (priority, status) save immediately on change. Text fields (title, details, due date, category) save on blur and via 500ms debounced save while typing. Status changes to/from Completed also update the completed flag.
+- Focused panel uses slightly darker grey (focus-within:bg-zinc-900/80).
+- Completed tasks in list show pale green background (e.g. bg-emerald-950/40).

@@ -1,0 +1,31 @@
+---
+description: "Frontend component patterns and conventions"
+globs:
+  - "frontend/src/components/**"
+  - "frontend/src/pages/**"
+  - "src/components/**"
+  - "app/components/**"
+---
+
+# Component Patterns
+
+## TaskDetail Layout
+- Row 1: Title (1/3) | Due Date, Priority, Status, Category (2/3)
+- **CategoryInput**: Use CategoryInput component; max 15 chars, uppercase, auto-complete from existing categories.
+- Rows 2-5: Details textarea (no label)
+- Row 6: Comments + Add button at end. No Save/Delete buttons; auto-save on change, Ctrl+S to save and return.
+
+## TaskList
+- Completed rows: pale green background (bg-emerald-950/40).
+- Column widths: Title (flex), Priority 6ch, Status 12ch, Category 15ch, Due date 11ch (dd/mm/yyyy, single line).
+- Refreshes when invalidateTaskList() called (e.g. after creating new task). Uses **silent refresh** (no loading state) on refetch to avoid flicker; loading shown only on initial load.
+- Focus defaults to title when opening task detail (new or edit).
+- **Keyboard shortcuts**: Ctrl+Shift+L switches focus between list and detail; Ctrl+1/2/3 for Tasks/Notes/Calendar; **d** deletes selected task (with confirmation); **Space** toggles completed (and status Completed/Not Started); **←/→** cycles status; **↑/↓** changes selection; **Enter** focuses detail pane with cursor in Comment box. Focus stays on list for Space and arrows.
+- Focused panel has darker background (focus-within).
+- Resizable divider between list and detail panes (Tasks and Notes); drag to adjust split; preference stored in localStorage.
+
+## Component Structure
+
+### Container Components
+- **Responsibility**: Manage state and data fetching
+- **Pattern**:

@@ -1,0 +1,25 @@
+---
+description: "Database design patterns and conventions"
+globs:
+  - "backend/database.py"
+  - "backend/models.py"
+  - "prisma/**"
+  - "src/db/**"
+---
+
+# Database Design Patterns
+
+## Schema Conventions
+
+### Table Naming
+- **snake_case** for table names
+- **Plural** table names
+- **Prefix**: Optional tp_ for task planner tables
+
+### Column Naming
+- **snake_case** for column names
+- **Meaningful Names**: Avoid abbreviations unless well-known
+- **Consistent Types**: Use SQLite-compatible types (e.g. Integer, String, Text, Boolean, DateTime, Date, ForeignKey)
+
+### SQLAlchemy
+- Models live in `backend/models.py`; `Base.metadata.create_all` in app lifespan creates tables. No Prisma in this project.

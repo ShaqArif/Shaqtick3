@@ -1,0 +1,23 @@
+---
+description: "Backend API design conventions"
+globs:
+  - "backend/routers/**"
+  - "app/api/**"
+  - "src/api/**"
+---
+
+# API Design Conventions
+
+## Route Patterns
+
+### RESTful Endpoints
+- **Resource-Based**: /api/resources
+- **Nested Resources**: /api/projects/:projectId/tasks
+- **HTTP Methods**: 
+  - GET: Retrieve data
+  - POST: Create resource
+  - PUT: Update entire resource
+  - PATCH: Update partial resource
+  - DELETE: Remove resource
+
+### Task Endpoints

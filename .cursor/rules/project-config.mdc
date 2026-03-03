@@ -1,0 +1,44 @@
+---
+description: "Core project configuration applying to all files"
+alwaysApply: true
+---
+
+# Project Configuration
+
+## Tech Stack
+- **Frontend**: 
+  - React 18
+  - TypeScript 5.x
+  - Tailwind CSS 3.x
+  - Vite 5.x
+- **Backend**:
+  - Python 3.11
+  - FastAPI 0.104.x
+  - Pydantic v2
+  - SQLAlchemy 2.x
+- **Database**:
+  - SQLite 3.x
+  - SQLAlchemy 2.x (ORM and schema; no Prisma)
+- **Deployment**:
+  - Vercel for frontend
+  - Optional cloud deployment for backend
+
+## Naming Conventions
+
+### Files & Directories
+- **CamelCase** for directories
+- **snake_case** for files
+- **ComponentFileNames** for React components
+- **utils** for utility functions
+
+### Variables & Functions
+- **camelCase** for variables and functions
+- **CONSTANT_CASE** for constants
+- **PascalCase** for Types and Classes
+
+### Components
+- **PascalCase** for component names
+- **propTypes** in camelCase
+- **Children** prop if applicable
+
+## Project Structure
