@@ -24,6 +24,37 @@ globs:
 - Focused panel has darker background (focus-within).
 - Resizable divider between list and detail panes (Tasks and Notes); drag to adjust split; preference stored in localStorage.
 
+## Task Bar (Layout header)
+Layout left to right:
+- **Left (always visible)**: Tasks, Notes, Calendar, Options. Same reflective style; fixed width 15ch each. Button colours (Tailwind): Tasks dark-cyan | Notes tea-green | Calendar prussian-blue | Options dark-garnet.
+- **Center (flex-1)**: Search input fills all space between Options and Category; dark navy background; live search - typing navigates to /search?q=... and shows results; clear (×) when text entered reverts to previous mode.
+- **Right (always visible)**: Filter/Category button (espresso), Profile toggle (coffee-bean). Both fixed width 15ch. Category shows "ALL" or selected category; dropdown for filter. Profile toggles Work/Personal.
+
+## NoteList
+- Column order: Title | Category | Last Modified
+- Title: left justified, flex (fills remaining space)
+- Category: right justified, fixed width 15ch
+- Last Modified: right justified, fixed width 22ch (full date/time display)
+- Refreshes when invalidateNoteList() called (e.g. after creating new note); silent refresh on version change
+- **Keyboard shortcuts**: Ctrl+Shift+L switch focus to detail; ↑/↓ change selection (navigate); Enter focus detail; **d** delete selected note (with confirmation)
+
+## CalendarPage
+- **Layout**: Resizable split; top shows monthly calendar; bottom shows notes area (left: notes for selected date; right: note detail)
+- **Ctrl+N**: Opens create modal; date defaults to selected date; date field (dd/mm/yyyy) allows changing attachment date; focus in Title
+- **Selected date**: Visually indicated (ring); clicking a date selects it and loads its notes in the lower pane
+- **Dates with notes**: Amber background
+- **Note detail**: Same style as NoteDetail – Title, Category, Content; editable; auto-save on change/blur (debounced 500ms); no Save/Delete buttons
+
+## NoteDetail Layout
+- Same style as TaskDetail: no labels above fields; placeholders in inputs; auto-save on change (debounced 500ms) and on blur; Ctrl+S to save immediately and return focus to list (no Save button); no Delete button – notes deleted via 'd' when selected in list
+- Row 1: Title (flex-1) | Category (w-[15ch], left justified) on same line
+- Content: textarea with placeholder "Note content" (no label)
+
+## SearchPage
+- Reads query from URL (?q=); debounced live search (200ms); results as Title + Type (Task, Note, Calendar Note)
+- Click result: task → /tasks/:id; note or date_note → /notes/:id
+- Respects profile from useApp()
+
 ## Component Structure
 
 ### Container Components

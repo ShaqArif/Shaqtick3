@@ -89,9 +89,10 @@ export const api = {
       request<{ id: number; content: string; task_id: number; created_at: string }>(`/tasks/${taskId}/comments`, { method: 'POST', body: JSON.stringify({ content }) }),
   },
   notes: {
-    list: (params?: { profile?: string }) => {
+    list: (params?: { profile?: string; category?: string }) => {
       const sp = new URLSearchParams();
       if (params?.profile) sp.set('profile', params.profile);
+      if (params?.category) sp.set('category', params.category);
       const q = sp.toString();
       return request<Note[]>(`/notes${q ? `?${q}` : ''}`);
     },
@@ -103,11 +104,12 @@ export const api = {
     delete: (id: number) => request<void>(`/notes/${id}`, { method: 'DELETE' }),
   },
   dateNotes: {
-    list: (params?: { from_date?: string; to_date?: string; profile?: string }) => {
+    list: (params?: { from_date?: string; to_date?: string; profile?: string; category?: string }) => {
       const sp = new URLSearchParams();
       if (params?.from_date) sp.set('from_date', params.from_date);
       if (params?.to_date) sp.set('to_date', params.to_date);
       if (params?.profile) sp.set('profile', params.profile);
+      if (params?.category) sp.set('category', params.category);
       const q = sp.toString();
       return request<{ id: number; note_date: string; note_id: number; created_at: string }[]>(`/date_notes${q ? `?${q}` : ''}`);
     },
@@ -115,7 +117,12 @@ export const api = {
       request<{ id: number; note_date: string; note_id: number; created_at: string }>('/date_notes', { method: 'POST', body: JSON.stringify({ note_date, note_id }) }),
     remove: (id: number) => request<void>(`/date_notes/${id}`, { method: 'DELETE' }),
   },
-  search: (q: string) => request<SearchHit[]>(`/search?q=${encodeURIComponent(q)}`),
+  search: (q: string, params?: { profile?: string }) => {
+    const sp = new URLSearchParams();
+    sp.set('q', q);
+    if (params?.profile) sp.set('profile', params.profile);
+    return request<SearchHit[]>(`/search?${sp.toString()}`);
+  },
   categories: (params?: { profile?: string }) => {
     const sp = new URLSearchParams();
     if (params?.profile) sp.set('profile', params.profile);

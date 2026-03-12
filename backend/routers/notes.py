@@ -11,10 +11,12 @@ PROFILES = ("Work", "Personal")
 
 
 @router.get("", response_model=list[NoteOut])
-def list_notes(profile: Optional[str] = None, db: Session = Depends(get_db)):
+def list_notes(profile: Optional[str] = None, category: Optional[str] = None, db: Session = Depends(get_db)):
     q = db.query(Note).order_by(Note.updated_at.desc())
     if profile and profile in PROFILES:
         q = q.filter(Note.profile == profile)
+    if category and category.strip():
+        q = q.filter(Note.category == category.strip().upper())
     return q.all()
 
 

@@ -26,6 +26,9 @@ __pycache__/
 logs/
 *.log
 
+# backend/frontend logs
+.shaqtick3/
+
 # IDE / OS
 .vscode/
 .idea/

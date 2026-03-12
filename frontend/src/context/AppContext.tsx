@@ -47,6 +47,8 @@ type AppContextValue = {
   removeToast: (id: number) => void;
   taskListVersion: number;
   invalidateTaskList: () => void;
+  noteListVersion: number;
+  invalidateNoteList: () => void;
 };
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -57,9 +59,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [preferences, setPrefsState] = useState<Preferences>(loadPreferences);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [taskListVersion, setTaskListVersion] = useState(0);
+  const [noteListVersion, setNoteListVersion] = useState(0);
 
   const invalidateTaskList = useCallback(() => {
     setTaskListVersion((v) => v + 1);
+  }, []);
+
+  const invalidateNoteList = useCallback(() => {
+    setNoteListVersion((v) => v + 1);
   }, []);
 
   const setPreferences = useCallback((p: Partial<Preferences> | ((prev: Preferences) => Preferences)) => {
@@ -100,6 +107,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         removeToast,
         taskListVersion,
         invalidateTaskList,
+        noteListVersion,
+        invalidateNoteList,
       }}
     >
       {children}

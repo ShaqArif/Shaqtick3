@@ -10,16 +10,40 @@ A keyboard-first task management application designed for speed and efficiency. 
 4. **Calendar Integration**: Visual date tracking with note attachments
 5. **Local First**: Self-contained application with local SQLite database
 
+## Task Bar Layout
+- **Left (always visible)**: Tasks (purple), Notes (orange), Calendar (blue), Options (cream). Same reflective style, fixed width 15ch.
+- **Center**: Search input fills all space between Options and Category; dark navy background.
+- **Right (always visible)**: Category button (yellow), Profile toggle (green). Both fixed width 15ch.
+
 ## Category Field Conventions
 - **Max 15 characters**, **uppercase only**
 - **Auto-complete**: Dynamically suggests previously entered categories as user types
-- **Filter**: Task bar includes a blue Filter button (reflective finish) that presents all defined categories; selecting one filters the task list
+- **Category button**: Yellow, reflective finish, fixed width 15ch; always visible; shows "ALL" or category name; dropdown for filter; selecting on non-Tasks pages navigates to Tasks with that category
+
+## Profile Conventions
+- **Work | Personal**: All tasks, notes, and calendar notes are classified under one of two profiles
+- **Profile toggle**: Green, reflective finish, fixed width 15ch; always visible, rightmost; click to switch between Work and Personal; lists and search filter by current profile
+
+## Calendar Conventions
+- **Ctrl+N**: Adds a new calendar note; default date is the selected date; create dialog allows changing the attachment date (dd/mm/yyyy)
+- **Layout**: Resizable split; top shows calendar; bottom shows notes area (notes list left, note detail right)
+- **Clicking a date**: Selects it and displays its notes in the lower pane
+- **Clicking a note**: Opens it for editing in the detail pane (title, category, content); auto-save on change/blur (debounced 500ms)
+- **Keyboard shortcuts**: Same reflective style as Tasks/Notes; Ctrl+Shift+L switches focus between calendar and notes area
+
+## Search Conventions
+- **Search input**: Fills space between Options and Category; dark navy background; live search as user types; clear (×) button when text entered
+- **Live search**: Typing (any mode) clears main pane and shows matching items; results update as user types (debounced)
+- **Matches**: Task title, details, comments; note title, content; calendar note title
+- **Results**: Displayed as Title and Type (Task, Note, Calendar Note); click switches to that mode and selects the item
+- **Clear (×)**: Reverts to previous mode when pressed
+- **Profile**: Search respects current Work/Personal profile
 
 ## Key Architectural Decisions
 
 ### Authentication
 - **Single User**: No authentication required - all data stored locally
-- **Data Isolation**: Each profile maintains separate database
+- **Data Isolation**: Work and Personal profiles filter data; all stored in same SQLite database
 
 ### State Management
 - **React Context**: Global state for UI state, filters, and navigation

@@ -16,6 +16,7 @@ def list_date_notes(
     from_date: date | None = Query(None),
     to_date: date | None = Query(None),
     profile: Optional[str] = None,
+    category: Optional[str] = None,
     db: Session = Depends(get_db),
 ):
     q = db.query(DateNote).join(Note)
@@ -25,6 +26,8 @@ def list_date_notes(
         q = q.filter(DateNote.note_date <= to_date)
     if profile and profile in PROFILES:
         q = q.filter(Note.profile == profile)
+    if category:
+        q = q.filter(Note.category == category)
     return q.order_by(DateNote.note_date).all()
 
 

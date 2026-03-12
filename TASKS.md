@@ -30,7 +30,10 @@
 - [ ] Screen Appearance
   - Overall look and feel is minimal, with a dark style but not too flat
   - Main Screen has the following components:
-    = Status/Search bar at the top. From left to right: buttons for Tasks, Notes, Calendar, Options; Filter by category (blue button, reflective finish); Search box, Status
+    = **Task bar** at the top. Layout (left to right):
+      - **Left-aligned** (always visible): Tasks, Notes, Calendar, Options. Same reflective style as Category/Profile, fixed width (15ch). Button colours (Tailwind): Tasks dark-cyan | Notes tea-green | Calendar prussian-blue | Options dark-garnet.
+      - **Center** (flexible): Search input fills all space between Options and Category. Dark navy background; live search; clear (×) when text entered.
+      - **Right-aligned** (always visible): Filter button (espresso), Profile toggle (coffee-bean). Both fixed width (15ch).
     - In Task/Notes Mode: Taking top two thirds of screen: List, with items specified. List can be sorted by clicking column header. Clicking header again reverses search order (and direction of indicator arrow)
       - Bottom two thirds of screen: Task Note Detail. Taking the full width of the screen.
 - [ ] **New task behaviour**: Due date defaults to today; focus starts in the Title field (so Ctrl+N then immediate typing works); Enter in Title moves focus to Details; Ctrl+S submits the task and returns focus to the task list.
@@ -49,13 +52,12 @@
 ### Notes System
 - [ ] Create Note model and API endpoints
 - [ ] Implement NotesList component with columns:
-  - Note Title
-  - Category
-  - Last Modified
-- [ ] Implement NotesDetail component with fields:
-  - Note Title
-  - Category
-  - Note Content (rich text editor)
+  - Note Title (left justified, fills remaining space)
+  - Category (right justified, fixed width 15ch, to the left of Last Modified)
+  - Last Modified (right justified, fixed width sufficient for full date display)
+- [ ] Implement NotesDetail component (same style as TaskDetail – no labels above fields, placeholders in inputs):
+  - Row 1: Title (flex) | Category (right justified, fixed width 15ch) on same line
+  - Content textarea (no label, placeholder in box)
 - [ ] Add keyboard navigation for notes list
 
 ## Phase 2: Calendar Integration
@@ -65,12 +67,18 @@
 - [ ] Add date note attachment functionality
 - [ ] Display attached notes on calendar dates
 - [ ] Color-code dates with attached notes
+- [ ] **Ctrl+N** adds a new calendar note; defaults to the selected date; create dialog allows changing the attachment date
+- [ ] **Split layout**: Top two thirds shows calendar; bottom one third shows notes area (consistent with Tasks/Notes)
+- [ ] **Clicking a date** selects it and displays its notes in the lower pane
+- [ ] **Clicking a note** opens it for editing in the detail pane (title, category, content); auto-save on change/blur
 
 ### Search System
 - [ ] Implement universal search across tasks, notes, and date notes
-- [ ] Create Search results list with preview
-- [ ] Add keyboard shortcuts for search activation
-- [ ] Implement search result selection and navigation
+- [ ] Search input field in task bar (between Options and Category); live search as user types; clear (×) button when text entered
+- [ ] When text is typed: main pane clears and shows matching items (Title + Type)
+- [ ] Search matches: task title/details/comments; note title/content; calendar note title
+- [ ] Clicking result switches to that mode (Tasks/Notes/Calendar) and selects the item
+- [ ] Pressing clear (×) reverts to previous mode
 
 ## Phase 3: Advanced Features & Polish
 
@@ -97,6 +105,11 @@
 ## Acceptance Criteria
 
 ### Core Functionality
+- **Profiles**
+  - All tasks, notes, and calendar notes are classified as Work or Personal
+  - Profile toggle button (RGB 202,202,170; reflective finish, fixed width) in task bar switches between Work and Personal
+  - Lists and search filter by current profile
+
 - **Task Management**
   - User can create, edit, delete tasks
   - New task: due date defaults to today; focus in Title (Ctrl+N then type); Enter moves to Details; Ctrl+S saves and returns to list
@@ -106,10 +119,12 @@
   - User can add timestamped comments to tasks
   - User can filter tasks by status, priority, and category
   - Category field: max 15 characters, uppercase only, dynamic auto-complete against previously entered categories
-  - Task bar filter: blue button with reflective finish; dropdown lists all defined categories; selecting one filters the task list
+  - Task bar: Button colours (Tailwind) – Tasks dark-cyan | Notes tea-green | Calendar prussian-blue | Options dark-garnet | Filter espresso | Profile coffee-bean. All buttons fixed width 15ch, reflective style; always visible.
 
 ### Notes System
   - Notes list view: Top two thirds shows Notes list, bottom one third shows detail
+  - Notes list columns: Title (left, flex); Category (right, 15ch); Last Modified (right, fixed width for full date)
+  - Notes detail: Same style as Task detail – no labels above fields; auto-save on change and blur (like tasks); Ctrl+S to save immediately and return focus to list (no Save button); no Delete button – notes deleted by pressing 'd' when selected in list; Title and Category on same line (Title flex, Category left justified 15ch); Content textarea with placeholder
   - User can create, edit, delete notes
   - User can categorize notes (category: max 15 chars, uppercase, auto-complete from existing categories)
   - User can edit note content with rich text formatting
@@ -119,17 +134,22 @@
   - User can view monthly calendar
   - User can attach notes to specific dates
   - Dates with attached notes are visually distinct
-  - User can navigate from calendar to note details
+  - **Ctrl+N** adds a new calendar note; defaults to the selected date; create dialog allows changing the attachment date (dd/mm/yyyy)
+  - **Split layout**: Top two thirds shows calendar; bottom one third shows notes area (consistent with Tasks/Notes)
+  - **Clicking a date** selects it and displays its notes in the lower pane
+  - **Clicking a note** opens it for editing in the detail pane (title, category, content); auto-save on change/blur; User can navigate from calendar to note details
 
 ### Search System
-  - User can perform universal search
-  - Search results include tasks, notes, and date notes
-  - Selecting a search result navigates to appropriate detail view
-  - Search supports keyboard shortcuts
+  - Search input in task bar (fills space between Options and Category, dark navy background); live search as text is typed; clear (×) when text entered
+  - When text is typed (any mode): main pane clears and shows matching items as Title + Type (Task, Note, Calendar Note)
+  - Matches: task title, details, comments; note title, content; calendar note title
+  - Clicking a result switches to that mode and selects the item
+  - Pressing clear (×) reverts to previous mode
+  - Search respects current profile (Work/Personal)
 
 ### Keyboard Navigation
   - All primary actions accessible via keyboard
-  - Consistent keyboard shortcuts documented (Ctrl+N new task, Ctrl+S save and return to list, Enter in title moves to Details)
+  - Consistent keyboard shortcuts documented (Ctrl+N new task/note/calendar note, Ctrl+S save and return to list, Enter in title moves to Details)
   - Focus management: new task form starts with focus in Title; Enter in Title moves to Details
   - Task list screen: top half list, bottom half detail
   - Accessible modals and dialogs
